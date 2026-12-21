@@ -13,16 +13,18 @@
     "city": "Banyumas",
     "region": "Jawa Tengah",
     "postalCode": "53162",
-    "country": "Indonesia"
+    "country": "ID"
   },
   "social": {
     "twitter": "@aurakomputer",
     "instagram": "https://instagram.com/banyumasdigital",
-    "github": "https://github.com/aurakomputer"
+    "github": "https://github.com/aurakomputer",
+    "facebook": "",
+    "linkedin": ""
   },
-  "defaultImage": "https://banyumasdigital.id/img/og-default.jpg",
+  "defaultImage": "https://aurakomputer.my.id/assets/img/og-default.jpg",
   "logo": "https://aurakomputer.my.id/assets/img/favicon.webp",
-  "googleAnalytics": "G-XXXXXXXXXX",
+  "googleAnalytics": "",
   "googleSearchConsole": "BZ86uFp7oIRDui7jUJ9pWvJPZPytRPnLQm4RAAj1j9M",
-  "bingWebmaster": "your-bing-code"
+  "bingWebmaster": ""
 }

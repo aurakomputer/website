@@ -1,49 +1,62 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
-    {# SEO Meta Tags #} {% include "partials/head.njk" %} {# JSON-LD Schema #}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ title }} - {{ site.title }}</title>
+
+    {# SEO Meta Tags #}
+    {% include "partials/head.njk" %}
+    {# JSON-LD Schema #}
     {% include "partials/schema.njk" %}
 
-    <meta charset="UTF-8" />
-    <title>{{ title }} - {{ site.title }}</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="stylesheet" href="/assets/css/main.css" />
     {% for css in plugins.css %}
     <link rel="stylesheet" href="{{ css }}" />
     {% endfor %}
   </head>
-  <body class="text-slate-700 bg-white dark:bg-zinc-800 dark:text-white">
+  <body
+    class="min-h-screen flex flex-col bg-white text-slate-700 antialiased selection:bg-brand-500 selection:text-white dark:bg-ink dark:text-slate-300"
+  >
     {# Skip to content link (Accessibility) #}
     <a
       href="#main-content"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:bg-brand-600 focus:text-white focus:px-4 focus:py-2 focus:rounded-lg"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-md focus:bg-brand-500 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white focus:outline-none focus:ring-2 focus:ring-brand-500/40"
     >
-      Skip to main content
+      Lewati ke konten utama
     </a>
 
     {% include "components/header.njk" %}
-    <main id="main-content" role="main">{{ content | safe }}</main>
-    {% include "components/footer.njk" %} {% getBundle "fontawesome" %}
-    <div id="whatsapp-widget">&nbsp;</div>
+
+    <main id="main-content" role="main" class="flex-1 w-full">
+      {{ content | safe }}
+    </main>
+
+    {% include "components/footer.njk" %}
+
+    <div id="whatsapp-widget" class="print:hidden">&nbsp;</div>
+
+    {% getBundle "fontawesome" %}
+
+    {% for js in plugins.js %}
+    <script src="{{ js }}" defer></script>
+    {% endfor %}
+    <script type="module" src="/assets/js/scripts.js"></script>
+
+    {# Google Analytics (defer) #}
+    {% if seo.googleAnalytics %}
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id={{ seo.googleAnalytics }}"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "{{ seo.googleAnalytics }}");
+    </script>
+    {% endif %}
   </body>
-  {% for js in plugins.js %}
-  <script src="{{ js }}"></script>
-  {% endfor %}
-
-  <script type="module" src="/assets/js/scripts.js"></script>
-
-  {# Google Analytics (defer) #} {% if seo.googleAnalytics %}
-  <script
-    async
-    src="https://www.googletagmanager.com/gtag/js?id={{ seo.googleAnalytics }}"
-  ></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() {
-      dataLayer.push(arguments);
-    }
-    gtag("js", new Date());
-    gtag("config", "{{ seo.googleAnalytics }}");
-  </script>
-  {% endif %}
 </html>

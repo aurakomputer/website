@@ -1,37 +1,26 @@
-{# ============================================ #} {# META TAGS DASAR #} {#
-============================================ #}
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta http-equiv="X-UA-Compatible" content="IE=edge" />
 
-{# ============================================ #} {# PRIMARY META TAGS #} {#
-============================================ #} {% set pageTitle = title or
-seo.siteName %} {% set pageDesc = description or seo.description %} {% set
-pageImage = image or seo.defaultImage %} {% set pageUrl = seo.url + page.url %}
+{% set pageTitle = title or seo.siteName %}
+{% set pageDesc = description or seo.description %}
+{% set pageImage = image or seo.defaultImage %}
+{% set pageUrl = seo.url + page.url %}
 {% set pageType = schemaType or "website" %}
 
-<title>
-  {{ pageTitle }}{% if title and title != seo.siteName %} | {{ seo.siteName }}{%
-  endif %}
-</title>
-<meta name="title" content="{{ pageTitle }}" />
+<title>{{ pageTitle }}{% if title and title != seo.siteName %} | {{ seo.siteName }}{% endif %}</title>
 <meta name="description" content="{{ pageDesc }}" />
 <meta name="author" content="{{ seo.author }}" />
 <meta
   name="keywords"
-  content="{% if keywords %}{{ keywords | join(', ') }}{% else %} jasa pembuatan aplikasi, software house banyumas, pembuatan website, aplikasi mobile, aplikasi desktop, digitalisasi sekolah, umkm digital{% endif %}"
+  content="{% if keywords %}{{ keywords | join(', ') }}{% else %}jasa pembuatan aplikasi, software house banyumas, pembuatan website, aplikasi mobile, aplikasi desktop, digitalisasi sekolah, umkm digital{% endif %}"
 />
-<meta
-  name="robots"
-  content="{% if noindex %}noindex, nofollow{% else %}index, follow{% endif %}"
-/>
+<meta name="robots" content="{% if noindex %}noindex, nofollow{% else %}index, follow{% endif %}" />
 <meta name="googlebot" content="index, follow" />
 
-{# Canonical URL #}
 <link rel="canonical" href="{{ pageUrl }}" />
 
-{# ============================================ #} {# OPEN GRAPH / FACEBOOK #}
-{# ============================================ #}
+{# Open Graph / Facebook #}
 <meta property="og:type" content="{{ pageType }}" />
 <meta property="og:url" content="{{ pageUrl }}" />
 <meta property="og:title" content="{{ pageTitle }}" />
@@ -43,8 +32,7 @@ pageImage = image or seo.defaultImage %} {% set pageUrl = seo.url + page.url %}
 <meta property="og:locale" content="{{ seo.locale }}" />
 <meta property="og:site_name" content="{{ seo.siteName }}" />
 
-{# ============================================ #} {# TWITTER CARD #} {#
-============================================ #}
+{# Twitter Card #}
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="{{ seo.social.twitter }}" />
 <meta name="twitter:creator" content="{{ seo.social.twitter }}" />
@@ -54,8 +42,7 @@ pageImage = image or seo.defaultImage %} {% set pageUrl = seo.url + page.url %}
 <meta name="twitter:image" content="{{ pageImage }}" />
 <meta name="twitter:image:alt" content="{{ pageTitle }}" />
 
-{# ============================================ #} {# FAVICON & APP ICONS #} {#
-============================================ #}
+{# Favicon & App Icons #}
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" href="/favicon.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -63,22 +50,17 @@ pageImage = image or seo.defaultImage %} {% set pageUrl = seo.url + page.url %}
 <meta name="theme-color" content="#4a62f5" />
 <meta name="msapplication-TileColor" content="#4a62f5" />
 
-{# ============================================ #} {# PRECONNECT & DNS PREFETCH
-(PERFORMANCE) #} {# ============================================ #}
+{# Preconnect & DNS Prefetch #}
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
 <link rel="preconnect" href="https://raw.githubusercontent.com" crossorigin />
 <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
 <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
 <link rel="dns-prefetch" href="https://raw.githubusercontent.com" />
 
-{# ============================================ #} {# HREFLANG (jika
-multi-bahasa) #} {# ============================================ #}
-<link rel="alternate" hreflang="{{ seo.language }}" href="{{ pageUrl }}" />
-<link rel="alternate" hreflang="x-default" href="{{ pageUrl }}" />
-
-{# ============================================ #} {# VERIFICATION TAGS #} {#
-============================================ #} {% if seo.googleSearchConsole %}
+{# Verification Tags #}
+{% if seo.googleSearchConsole %}
 <meta name="google-site-verification" content="{{ seo.googleSearchConsole }}" />
-{% endif %} {% if seo.bingWebmaster %}
+{% endif %}
+{% if seo.bingWebmaster %}
 <meta name="msvalidate.01" content="{{ seo.bingWebmaster }}" />
 {% endif %}
