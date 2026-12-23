@@ -116,5 +116,10 @@ export function renderMarp(markdownContent) {
     `;
 }
 
-export const debug = (content) =>
-  `<pre rows="100" cols="100" readonly>${inspect(content)}</pre>`;
+export const debug = (content) => `<pre rows="100" cols="100" readonly>${inspect(content)}</pre>`;
+
+/** Ambil tahun dari tanggal */
+export const year = (date) => {
+  if (!date) return "";
+  return new Date(date).getFullYear();
+};

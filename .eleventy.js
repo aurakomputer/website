@@ -86,10 +86,7 @@ export default function (eleventyConfig) {
         return data.permalink;
       }
 
-      if (
-        data.page.inputPath &&
-        data.page.inputPath.startsWith("./src/panduan/")
-      ) {
+      if (data.page.inputPath && data.page.inputPath.startsWith("./src/panduan/")) {
         const cleanPath = cleanSlugify(data.page.filePathStem);
         return `${cleanPath}/index.html`;
       }

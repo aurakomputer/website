@@ -1,0 +1,228 @@
+---
+layout: base.njk
+title: "Portofolio Aura Komputer"
+description: "Lihat berbagai proyek aplikasi yang telah kami kerjakan untuk sekolah, UMKM, dan instansi di seluruh Indonesia."
+permalink: /portofolio/
+tags: []
+---
+
+<!-- HERO -->
+<section class="relative pt-10 lg:pt-10 pb-10 hero-bg overflow-hidden">
+  <div class="absolute inset-0 grid-bg opacity-60 pointer-events-none"></div>
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 relative">
+    <div class="max-w-3xl">
+      <span class="chip inline-flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-full">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-600 animate-pulse"></span>
+        Portfolio Karya Kami
+      </span>
+      <h1 class="mt-5 text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ink leading-tight tracking-tight">
+        Proyek <span class="gradient-text">Nyata</span>, Dampak <span class="gradient-text">Terukur</span>
+      </h1>
+      <p class="mt-5 text-lg text-slate-600 max-w-2xl leading-relaxed">
+        Setiap proyek adalah cerita transformasi digital. Lihat bagaimana kami membantu sekolah, UMKM, dan instansi mewujudkan solusi digital yang handal.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PORTFOLIO GRID -->
+<section class="py-16 sm:py-10 bg-white">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8">
+
+    <!-- Filter -->
+    <div class="flex flex-wrap items-center justify-between gap-4 mb-10">
+      <div class="flex flex-wrap gap-2" id="filterContainer">
+        <button data-filter="all" class="filter-pill active px-5 py-2.5 rounded-full text-sm font-semibold bg-brand-600 text-white transition-all">
+          Semua Proyek
+        </button>
+        <button data-filter="Aplikasi" class="filter-pill px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+          🌐 Aplikasi
+        </button>
+        <button data-filter="Website" class="filter-pill px-5 py-2.5 rounded-full text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+          💻 Website
+        </button>
+      </div>
+
+      <div class="text-sm text-slate-500">
+        Menampilkan <span id="projectCount" class="font-bold text-ink">{{ collections.portofolio.length }}</span> proyek
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolioGrid">
+      {% set portfolioItems = collections.portofolio | reverse %}
+      {% for item in portfolioItems %}
+      <article
+        data-category="{{ item.data.categories[0] if item.data.categories else 'Lainnya' }}"
+        class="portfolio-card card-hover reveal group relative bg-white rounded-3xl overflow-hidden border border-slate-100 hover:border-brand-300 transition-all duration-300"
+      >
+        <!-- Thumbnail -->
+        <div class="relative h-56 overflow-hidden bg-gradient-to-br from-brand-100 to-purple-100">
+          {% if item.data.image %}
+          <img
+            src="{{ item.data.image }}"
+            alt="{{ item.data.title }}"
+            class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+            loading="lazy"
+            onerror="this.style.display='none'"
+          />
+          {% endif %}
+
+          <!-- Overlay on hover -->
+          <div class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+            <div class="text-white">
+              <div class="text-xs font-semibold uppercase tracking-wider mb-1 opacity-80">
+                {{ item.data.categories[0] if item.data.categories else 'Proyek' }}
+              </div>
+              <h4 class="text-lg font-bold mb-2">{{ item.data.title }}</h4>
+              <p class="text-sm opacity-90 line-clamp-2">{{ item.data.description }}</p>
+            </div>
+          </div>
+
+          <!-- Date Badge -->
+          {% if item.data.date %}
+          <div class="absolute top-4 right-4">
+            <span class="bg-ink/70 backdrop-blur text-white text-xs font-bold px-2.5 py-1 rounded-full">
+              {{ item.data.date | year }}
+            </span>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Content -->
+        <div class="p-6">
+          <!-- Categories -->
+          {% if item.data.categories %}
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            {% for cat in item.data.categories %}
+            <span class="text-xs px-2 py-0.5 rounded bg-brand-50 text-brand-700 font-medium">
+              {{ cat }}
+            </span>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <!-- Title -->
+          <h3 class="text-lg font-bold text-ink mb-2 line-clamp-2 group-hover:text-brand-600 transition-colors">
+            {{ item.data.title }}
+          </h3>
+
+          <!-- Description -->
+          <p class="text-sm text-slate-600 line-clamp-2 mb-4 leading-relaxed">
+            {{ item.data.description }}
+          </p>
+
+          <!-- Tags -->
+          {% if item.data.tags %}
+          <div class="flex flex-wrap gap-1.5 mb-4">
+            {% for tag in item.data.tags %}
+            <span class="text-xs px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">
+              #{{ tag }}
+            </span>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          <!-- Read More -->
+          <a href="{{ item.url }}" class="inline-flex items-center gap-2 text-sm font-semibold text-brand-600 hover:text-brand-700 group/link">
+            Lihat Detail
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover/link:translate-x-1">
+              <line x1="5" y1="12" x2="19" y2="12"/>
+              <polyline points="12 5 19 12 12 19"/>
+            </svg>
+          </a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-16">
+      <div class="text-6xl mb-4">🔍</div>
+      <h3 class="text-xl font-bold text-ink mb-2">Tidak Ada Proyek</h3>
+      <p class="text-slate-600">Belum ada proyek dalam kategori ini.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-16 sm:py-20">
+  <div class="max-w-5xl mx-auto px-5 sm:px-8">
+    <div class="relative rounded-[2rem] overflow-hidden bg-gradient-to-br from-brand-700 via-brand-600 to-cyan-600 p-10 sm:p-14 text-center text-white shadow-2xl">
+      <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(circle at 20% 20%, white 1px, transparent 1px), radial-gradient(circle at 80% 60%, white 1px, transparent 1px); background-size: 40px 40px;"></div>
+
+      <div class="relative">
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+          Siap Menjadi <br class="hidden sm:block"/>Proyek Berikutnya?
+        </h2>
+        <p class="mt-4 text-white/85 text-lg max-w-2xl mx-auto">
+          Konsultasikan ide Anda sekarang — gratis, tanpa komitmen. Tim kami siap mewujudkan visi digital Anda.
+        </p>
+        <div class="mt-8 flex flex-wrap justify-center gap-3">
+          <a href="/#kontak" class="bg-white text-brand-700 font-bold px-8 py-3.5 rounded-full inline-flex items-center gap-2 hover:bg-slate-100 transition">
+            Mulai Konsultasi Gratis
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const filterPills = document.querySelectorAll('.filter-pill');
+  const portfolioCards = document.querySelectorAll('.portfolio-card');
+  const projectCountEl = document.getElementById('projectCount');
+  const emptyStateEl = document.getElementById('emptyState');
+  const portfolioGrid = document.getElementById('portfolioGrid');
+
+  function updateCount(visibleCount) {
+    projectCountEl.textContent = visibleCount;
+    if (visibleCount === 0) {
+      emptyStateEl.classList.remove('hidden');
+      portfolioGrid.classList.add('hidden');
+    } else {
+      emptyStateEl.classList.add('hidden');
+      portfolioGrid.classList.remove('hidden');
+    }
+  }
+
+  updateCount(portfolioCards.length);
+
+  filterPills.forEach(pill => {
+    pill.addEventListener('click', function() {
+      const filter = this.dataset.filter;
+
+      filterPills.forEach(p => {
+        p.classList.remove('active', 'bg-brand-600', 'text-white');
+        p.classList.add('bg-slate-100', 'text-slate-700');
+      });
+      this.classList.add('active', 'bg-brand-600', 'text-white');
+      this.classList.remove('bg-slate-100', 'text-slate-700');
+
+      let visibleCount = 0;
+      portfolioCards.forEach((card, index) => {
+        const category = card.dataset.category;
+        const shouldShow = filter === 'all' || category === filter;
+
+        if (shouldShow) {
+          card.style.display = '';
+          card.style.animation = `fadeUp 0.5s ease-out ${index * 0.05}s both`;
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      updateCount(visibleCount);
+    });
+  });
+</script>
+
+<style>
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
