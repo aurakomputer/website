@@ -5,9 +5,13 @@
       url: "/",
     },
     {
-      title: "Teknologi",
-      url: "/teknologi/",
+      title: "Portofolio",
+      url: "/portofolio/",
     },
+    // {
+    //   title: "Teknologi",
+    //   url: "/teknologi/",
+    // },
     {
       title: "Panduan",
       url: "/panduan/",

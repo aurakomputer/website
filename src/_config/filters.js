@@ -1,5 +1,19 @@
 import { Marp } from "@marp-team/marp-core";
 
+export function cleanSlugify(filePathStem) {
+  return filePathStem
+    .split("/")
+    .map((part) => {
+      const cleaned = part.replace(/^\d+_\s*/, "");
+      return cleaned
+        .toLowerCase()
+        .replace(/[^a-z0-9 -]/g, "")
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-");
+    })
+    .join("/");
+}
+
 /** Converts string to a slug form. */
 export const slugify = (str) => {
   if (!str) return "";
@@ -116,5 +130,10 @@ export function renderMarp(markdownContent) {
     `;
 }
 
-export const debug = (content) =>
-  `<pre rows="100" cols="100" readonly>${inspect(content)}</pre>`;
+export const debug = (content) => `<pre rows="100" cols="100" readonly>${inspect(content)}</pre>`;
+
+/** Ambil tahun dari tanggal */
+export const year = (date) => {
+  if (!date) return "";
+  return new Date(date).getFullYear();
+};

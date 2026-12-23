@@ -1,0 +1,5 @@
+{
+  "layout": "portofolio.njk",
+  "tags": "portofolio",
+  "permalink": "/portofolio/{{ title | slugify }}/index.html"
+}
