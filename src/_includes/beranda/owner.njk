@@ -1,0 +1,120 @@
+<!-- OWNER / FOUNDER PROFILE -->
+<section id="founder" class="relative py-20 sm:py-10 bg-slate-50 overflow-hidden">
+  <!-- Background Decoration -->
+
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 relative">
+
+    <!-- Section Header -->
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <h2 class="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink tracking-tight">
+        Kenali <span class="gradient-text">Founder</span> Kami
+      </h2>
+      <p class="mt-4 text-slate-600">
+        Cerita di balik {{ owner.company }} — dari satu permintaan klien hingga menjadi mitra digital nasional.
+      </p>
+    </div>
+
+    <!-- Main Grid: Photo + Story -->
+    <div class="grid lg:grid-cols-5 gap-10 lg:gap-14 items-start">
+
+      <!-- LEFT: Photo & Identity -->
+      <div class="lg:col-span-2 reveal">
+        <div class="relative">
+          <!-- Photo Container -->
+          <div class="relative rounded-3xl overflow-hidden bg-white p-3 shadow-2xl border border-white/60">
+            <div class="rounded-2xl overflow-hidden bg-gradient-to-br from-purple-100 to-indigo-100 aspect-[4/5]">
+              <img
+                src="{{ owner.photo }}"
+                alt="{{ owner.photoAlt }}"
+                class="w-full h-full object-cover"
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <!-- Fallback Initial -->
+              <div class="hidden w-full h-full items-center justify-center">
+                <div class="text-center">
+                  <div class="w-28 h-28 mx-auto rounded-full bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-white text-4xl font-extrabold shadow-xl">
+                    {{ owner.name | truncate(1, true, '') | upper }}
+                  </div>
+                  <div class="mt-4 text-purple-700 font-bold">{{ owner.name }}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Name & Role -->
+        <div class="mt-8 text-center ">
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-ink">
+            {{ owner.name }}
+          </h3>
+          <p class="text-purple-600 font-semibold mt-1">
+            {{ owner.role }} • {{ owner.company }}
+          </p>
+
+        </div>
+      </div>
+
+      <!-- RIGHT: Story, Quote, Stats -->
+      <div class="lg:col-span-3 space-y-8">
+        <!-- Story Section -->
+        <div class="reveal bg-white rounded-3xl p-7 sm:p-9 border border-slate-100 shadow-sm">
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-white shadow-md">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+            </div>
+            <h4 class="text-xl font-bold text-ink">Perjalanan Kami</h4>
+          </div>
+
+          <div class="space-y-4 text-slate-600 leading-relaxed">
+            {% for para in owner.story %}
+            <p class="text-base sm:text-lg">
+              {% if loop.first %}
+                <span class="float-left text-6xl font-extrabold text-purple-600 leading-none mr-2 mt-1">{{ para | striptags | trim | slice(0, 1) }}</span>
+                {{ para | striptags | trim | slice(1) | safe }}
+              {% else %}
+                {{ para | safe }}
+              {% endif %}
+            </p>
+            {% endfor %}
+          </div>
+        </div>
+
+        <!-- Quote Block -->
+        <div class="reveal relative rounded-3xl overflow-hidden bg-gradient-to-br from-purple-600 via-indigo-600 to-brand-700 p-8 sm:p-10 text-white shadow-2xl shadow-purple-500/30">
+          <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 20% 20%, white 1.5px, transparent 1.5px); background-size: 24px 24px;"></div>
+
+          <!-- Big Quote Icon -->
+          <svg class="absolute top-6 right-8 opacity-20" xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
+          </svg>
+
+          <div class="relative">
+            <blockquote class="text-xl sm:text-2xl font-bold leading-relaxed mb-4">
+              "{{ owner.quote }}"
+            </blockquote>
+            <div class="flex items-center gap-2 text-sm text-white/80">
+              <span class="w-8 h-0.5 bg-amber-400 rounded-full"></span>
+              <span class="font-semibold">{{ owner.role }} {{ owner.company }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 reveal">
+          {% for stat in owner.stats %}
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-100 text-center card-hover">
+            <div class="text-2xl sm:text-3xl font-extrabold text-ink stat-number" data-value="{{ stat.value }}" data-prefix="{{ stat.prefix }}" data-suffix="{{ stat.suffix }}" data-is-year="{{ stat.isYear }}">
+              {{ stat.prefix }}{{ stat.value }}{{ stat.suffix }}
+            </div>
+            <div class="text-xs text-slate-500 mt-1 font-medium">{{ stat.label }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    </div>
+</section>

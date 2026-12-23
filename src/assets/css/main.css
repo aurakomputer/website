@@ -141,16 +141,8 @@ body {
 }
 .hero-bg {
   background:
-    radial-gradient(
-      1200px 600px at 80% -10%,
-      rgba(74, 98, 245, 0.25),
-      transparent 60%
-    ),
-    radial-gradient(
-      900px 500px at -10% 20%,
-      rgba(6, 182, 212, 0.18),
-      transparent 60%
-    ),
+    radial-gradient(1200px 600px at 80% -10%, rgba(74, 98, 245, 0.25), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(6, 182, 212, 0.18), transparent 60%),
     linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
 }
 .grid-bg {
@@ -342,4 +334,14 @@ details[open].callout > .callout-title > .callout-fold {
 .callout[data-callout="cite"] {
   --callout-color: var(--callout-quote);
   --callout-icon: quote-glyph;
+}
+
+/* Perbaikan ukuran SVG otomatis dari @11ty/font-awesome */
+svg.svg-inline--fa {
+  display: inline-block;
+  height: 1em;
+  width: auto;
+  overflow: visible;
+  vertical-align: -0.125em;
+  flex-shrink: 0;
 }
