@@ -2,28 +2,29 @@
   "name": "eleventy-tailwind-starter",
   "version": "2.0.0",
   "description": "",
+  "keywords": [],
+  "license": "ISC",
+  "author": "",
   "scripts": {
     "clean": "rm -rf dist",
-    "serve:eleventy": "npx @11ty/eleventy --serve --port 5555",
-    "dev": "bun run clean && bun --bun run serve:eleventy",
-    "build:eleventy": "npx @11ty/eleventy",
-    "build": "bun run clean && bun run build:eleventy"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "devDependencies": {
-    "@11ty/eleventy": "^3.1.6",
-    "tailwindcss": "4",
-    "@11ty/font-awesome": "^1.0.1",
-    "@11ty/eleventy-plugin-vite": "^8.0.0-alpha.2",
-    "@tailwindcss/vite": "4",
-    "json5": "^2.2.3"
+    "build:eleventy": "bun x @11ty/eleventy",
+    "build:seo": "node scripts/generate-seo.js",
+    "build": "bun run clean && bun run build:eleventy && bun run build:seo",
+    "dev": "bun x @11ty/eleventy --serve",
+    "serve:eleventy": "npx @11ty/eleventy --serve --port 5555"
   },
   "dependencies": {
-    "@11ty/eleventy-plugin-rss": "^3.0.0",
+    "@11ty/eleventy-plugin-rss": "^4.0.1",
     "@marp-team/marp-core": "^4.4.0",
     "@quasibit/eleventy-plugin-sitemap": "^2.2.0",
-    "markdown-it-obsidian-callouts": "^0.3.4"
+    "markdown-it-obsidian-callouts": "^0.3.5"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.2.0",
+    "@11ty/eleventy-plugin-vite": "^8.0.0",
+    "@11ty/font-awesome": "^2.3.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "json5": "^2.2.3",
+    "tailwindcss": "^4.3.5"
   }
 }

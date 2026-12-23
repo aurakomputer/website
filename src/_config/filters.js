@@ -1,5 +1,19 @@
 import { Marp } from "@marp-team/marp-core";
 
+export function cleanSlugify(filePathStem) {
+  return filePathStem
+    .split("/")
+    .map((part) => {
+      const cleaned = part.replace(/^\d+_\s*/, "");
+      return cleaned
+        .toLowerCase()
+        .replace(/[^a-z0-9 -]/g, "")
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-");
+    })
+    .join("/");
+}
+
 /** Converts string to a slug form. */
 export const slugify = (str) => {
   if (!str) return "";
