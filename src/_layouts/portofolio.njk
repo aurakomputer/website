@@ -73,18 +73,89 @@ layout: base.njk
       {% endif %}
     </header>
 
-    <!-- Featured Image -->
-    {% if image %}
-    <div class="mb-10 rounded-3xl overflow-hidden bg-gradient-to-br from-brand-100 to-purple-100 p-1">
-      <div class="rounded-[1.4rem] overflow-hidden bg-white">
-        <img
-          src="{{ image }}"
-          alt="{{ title }}"
-          class="w-full h-auto object-cover"
-          loading="lazy"
-          onerror="this.style.display='none'"
-        />
+    <!-- ============================================ -->
+    <!-- IMAGE / GALLERY SECTION -->
+    <!-- ============================================ -->
+    {% set featuredImage = page | firstImage %}
+    {% set totalImages = page | imageCount %}
+    {% set hasGallery = images and images.length > 1 %}
+
+    {% if featuredImage or hasGallery %}
+    <div class="mb-10 space-y-4">
+
+      <!-- Featured Image (dari field 'image' atau images[0]) -->
+      {% if featuredImage %}
+      <div class="relative rounded-3xl overflow-hidden bg-gradient-to-br from-brand-100 to-purple-100 p-1 group">
+        <div class="rounded-[1.4rem] overflow-hidden bg-white relative">
+          <img
+            src="{{ featuredImage }}"
+            alt="{{ title }}"
+            class="w-full h-auto object-cover cursor-zoom-in"
+            loading="lazy"
+            onclick="openLightbox('{{ featuredImage }}', '{{ title }}', 0)"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <!-- Fallback jika gambar gagal -->
+          <div class="hidden w-full h-64 items-center justify-center bg-gradient-to-br from-brand-500 to-purple-600 text-white">
+            <div class="text-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-2 opacity-80">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <div class="text-lg font-bold">{{ title | truncate(30, true, '') }}</div>
+            </div>
+          </div>
+
+          <!-- Gallery Counter Badge -->
+          {% if totalImages > 1 %}
+          <div class="absolute top-4 right-4 bg-ink/80 backdrop-blur text-white text-sm font-bold px-3 py-1.5 rounded-full flex items-center gap-1.5 shadow-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            <span id="imageCounter">1 / {{ totalImages }}</span>
+          </div>
+          {% endif %}
+
+          <!-- Zoom Hint -->
+          <div class="absolute bottom-4 right-4 bg-white/90 backdrop-blur text-ink text-xs font-semibold px-3 py-1.5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1.5 shadow-md">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              <line x1="11" y1="8" x2="11" y2="14"/>
+              <line x1="8" y1="11" x2="14" y2="11"/>
+            </svg>
+            Klik untuk memperbesar
+          </div>
+        </div>
       </div>
+      {% endif %}
+
+      <!-- Gallery Grid (jika ada multiple images) -->
+      {% if hasGallery %}
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+        {% for img in images %}
+        <div
+          class="relative aspect-square rounded-2xl overflow-hidden bg-slate-100 cursor-pointer group/thumb border-2 border-transparent hover:border-brand-500 transition-all"
+          onclick="openLightbox('{{ img }}', '{{ title }}', {{ loop.index0 }})"
+        >
+          <img
+            src="{{ img }}"
+            alt="{{ title }} - Foto {{ loop.index }}"
+            class="w-full h-full object-cover group-hover/thumb:scale-110 transition-transform duration-500"
+            loading="lazy"
+            onerror="this.parentElement.style.display='none'"
+          />
+          <!-- Active indicator untuk thumbnail pertama -->
+          {% if loop.first %}
+          <div class="absolute inset-0 bg-brand-500/20 border-2 border-brand-500 rounded-2xl pointer-events-none"></div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endif %}
     </div>
     {% endif %}
 
@@ -156,6 +227,133 @@ layout: base.njk
   </div>
 </article>
 
+<!-- ============================================ -->
+<!-- LIGHTBOX MODAL -->
+<!-- ============================================ -->
+<div id="lightbox" class="fixed inset-0 z-50 bg-ink/95 backdrop-blur-sm hidden items-center justify-center p-4" onclick="closeLightbox(event)">
+  <!-- Close Button -->
+  <button
+    onclick="closeLightbox()"
+    class="absolute top-4 right-4 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-10"
+    aria-label="Tutup"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"/>
+      <line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  </button>
+
+  <!-- Prev Button -->
+  <button
+    onclick="navigateLightbox(-1, event)"
+    class="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-10"
+    aria-label="Sebelumnya"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="19" y1="12" x2="5" y2="12"/>
+      <polyline points="12 19 5 12 12 5"/>
+    </svg>
+  </button>
+
+  <!-- Next Button -->
+  <button
+    onclick="navigateLightbox(1, event)"
+    class="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors z-10"
+    aria-label="Selanjutnya"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="5" y1="12" x2="19" y2="12"/>
+      <polyline points="12 5 19 12 12 19"/>
+    </svg>
+  </button>
+
+  <!-- Image Container -->
+  <div class="max-w-5xl max-h-[90vh] w-full flex items-center justify-center" onclick="event.stopPropagation()">
+    <img
+      id="lightboxImage"
+      src=""
+      alt=""
+      class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl"
+    />
+  </div>
+
+  <!-- Counter -->
+  <div class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-white/10 backdrop-blur text-white text-sm font-semibold px-4 py-2 rounded-full">
+    <span id="lightboxCounter">1 / 1</span>
+  </div>
+</div>
+
+<!-- LIGHTBOX SCRIPT -->
+<script>
+  // Kumpulkan semua gambar dari portofolio ini
+  const galleryImages = [];
+  {% if featuredImage %}
+  galleryImages.push("{{ featuredImage }}");
+  {% endif %}
+  {% if hasGallery %}
+    {% for img in images %}
+      {% if img != featuredImage %}
+      galleryImages.push("{{ img }}");
+      {% endif %}
+    {% endfor %}
+  {% endif %}
+
+  let currentIndex = 0;
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImage = document.getElementById('lightboxImage');
+  const lightboxCounter = document.getElementById('lightboxCounter');
+
+  function openLightbox(src, title, index) {
+    // Cari index di galleryImages
+    const foundIndex = galleryImages.indexOf(src);
+    currentIndex = foundIndex >= 0 ? foundIndex : 0;
+
+    updateLightboxImage();
+    lightbox.classList.remove('hidden');
+    lightbox.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox(event) {
+    if (event && event.target !== lightbox && !event.target.closest('button')) return;
+    lightbox.classList.add('hidden');
+    lightbox.classList.remove('flex');
+    document.body.style.overflow = '';
+  }
+
+  function navigateLightbox(direction, event) {
+    if (event) event.stopPropagation();
+    currentIndex = (currentIndex + direction + galleryImages.length) % galleryImages.length;
+    updateLightboxImage();
+  }
+
+  function updateLightboxImage() {
+    if (galleryImages.length === 0) return;
+    lightboxImage.src = galleryImages[currentIndex];
+    lightboxCounter.textContent = `${currentIndex + 1} / ${galleryImages.length}`;
+  }
+
+  // Keyboard navigation
+  document.addEventListener('keydown', (e) => {
+    if (lightbox.classList.contains('hidden')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') navigateLightbox(-1);
+    if (e.key === 'ArrowRight') navigateLightbox(1);
+  });
+
+  // Touch swipe support
+  let touchStartX = 0;
+  lightbox.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].screenX;
+  });
+  lightbox.addEventListener('touchend', (e) => {
+    const diff = touchStartX - e.changedTouches[0].screenX;
+    if (Math.abs(diff) > 50) {
+      navigateLightbox(diff > 0 ? 1 : -1);
+    }
+  });
+</script>
+
 <style>
   .prose-vite {
     color: #334155;
@@ -186,6 +384,6 @@ layout: base.njk
   .prose-vite pre { background: #0f172a; color: #e2e8f0; padding: 1.25rem 1.5rem; border-radius: 0.75rem; overflow-x: auto; margin: 1.5rem 0; }
   .prose-vite pre code { background: transparent; color: inherit; padding: 0; }
   .prose-vite blockquote { border-left: 3px solid #4a62f5; background: rgba(74, 98, 245, 0.05); padding: 0.75rem 1.25rem; margin: 1.5rem 0; border-radius: 0 0.5rem 0.5rem 0; }
-  .prose-vite img { border-radius: 0.75rem; margin: 1.5rem 0; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .prose-vite img { border-radius: 0.75rem; margin: 1.5rem 0; box-shadow: 0 4px 12px rgba(0,0,0,0.08); cursor: zoom-in; }
   .prose-vite hr { border: none; border-top: 1px solid #e2e8f0; margin: 2.5rem 0; }
 </style>
