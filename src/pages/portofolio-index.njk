@@ -22,7 +22,6 @@ tags: []
         Setiap proyek adalah cerita transformasi digital. Lihat bagaimana kami membantu sekolah, UMKM, dan instansi mewujudkan solusi digital yang handal.
       </p>
     </div>
-
   </div>
 </section>
 
@@ -53,20 +52,59 @@ tags: []
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolioGrid">
       {% set portfolioItems = collections.portofolio | reverse %}
       {% for item in portfolioItems %}
+      {# Ambil gambar: prioritas image, fallback images[0] #}
+      {% set thumbnail = item.data | firstImage %}
+      {% set totalImages = item.data | imageCount %}
+
       <article
         data-category="{{ item.data.categories[0] if item.data.categories else 'Lainnya' }}"
         class="portfolio-card card-hover reveal group relative bg-white rounded-3xl overflow-hidden border border-slate-100 hover:border-brand-300 transition-all duration-300"
       >
         <!-- Thumbnail -->
         <div class="relative h-56 overflow-hidden bg-gradient-to-br from-brand-100 to-purple-100">
-          {% if item.data.image %}
+          {% if thumbnail %}
           <img
-            src="{{ item.data.image }}"
+            src="{{ thumbnail }}"
             alt="{{ item.data.title }}"
             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
             loading="lazy"
-            onerror="this.style.display='none'"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
+          {# Placeholder jika gambar gagal load #}
+          <div class="hidden w-full h-full items-center justify-center bg-gradient-to-br from-brand-500 to-purple-600 text-white">
+            <div class="text-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-2 opacity-80">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <div class="text-sm font-bold">{{ item.data.title | truncate(20, true, '') }}</div>
+            </div>
+          </div>
+          {% else %}
+          {# Tidak ada gambar sama sekali - tampilkan placeholder #}
+          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-brand-500 to-purple-600 text-white">
+            <div class="text-center px-4">
+              <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mx-auto mb-2 opacity-80">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <div class="text-sm font-bold">{{ item.data.title | truncate(20, true, '') }}</div>
+            </div>
+          </div>
+          {% endif %}
+
+          <!-- Gallery Badge (jika ada multiple images) -->
+          {% if totalImages > 1 %}
+          <div class="absolute top-4 left-4 bg-white/90 backdrop-blur text-ink text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <circle cx="8.5" cy="8.5" r="1.5"/>
+              <polyline points="21 15 16 10 5 21"/>
+            </svg>
+            {{ totalImages }} Foto
+          </div>
           {% endif %}
 
           <!-- Overlay on hover -->
@@ -76,7 +114,6 @@ tags: []
                 {{ item.data.categories[0] if item.data.categories else 'Proyek' }}
               </div>
               <h4 class="text-lg font-bold mb-2">{{ item.data.title }}</h4>
-              <p class="text-sm opacity-90 line-clamp-2">{{ item.data.description }}</p>
             </div>
           </div>
 
@@ -108,10 +145,6 @@ tags: []
             {{ item.data.title }}
           </h3>
 
-          <!-- Description -->
-          <p class="text-sm text-slate-600 line-clamp-2 mb-4 leading-relaxed">
-            {{ item.data.description }}
-          </p>
 
           <!-- Tags -->
           {% if item.data.tags %}

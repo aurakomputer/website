@@ -137,3 +137,31 @@ export const year = (date) => {
   if (!date) return "";
   return new Date(date).getFullYear();
 };
+
+/** Ambil gambar pertama dari portofolio (support image & images) */
+export const firstImage = (data) => {
+  if (!data) return null;
+
+  // Prioritas 1: field 'image' (single string)
+  if (data.image && typeof data.image === "string") {
+    return data.image;
+  }
+
+  // Prioritas 2: field 'images' (array), ambil yang pertama
+  if (data.images && Array.isArray(data.images) && data.images.length > 0) {
+    return data.images[0];
+  }
+
+  // Tidak ada gambar
+  return null;
+};
+
+/** Hitung jumlah gambar (untuk badge gallery) */
+export const imageCount = (data) => {
+  if (!data) return 0;
+  if (data.images && Array.isArray(data.images)) {
+    return data.images.length;
+  }
+  if (data.image) return 1;
+  return 0;
+};
