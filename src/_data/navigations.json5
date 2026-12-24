@@ -16,6 +16,11 @@
       title: "Panduan",
       url: "/panduan/",
     },
+    {
+      title: "Sekolahku",
+      url: "/sekolahku/",
+    },
+
   ],
   footer: [
     {
