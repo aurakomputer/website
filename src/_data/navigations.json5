@@ -18,9 +18,25 @@
     },
     {
       title: "Sekolahku",
-      url: "/sekolahku/",
+      children: [
+        {
+          title: "Apa itu Sekolahku ?",
+          url: "/sekolahku/",
+        },
+        {
+          title: "Download",
+          url: "/sekolahku/download/",
+        },
+        {
+          title: "Buku Panduan",
+          url: "/panduan/sekolahku/panduan-guru/tentang-aplikasi/pengenalan/",
+        },
+        {
+          title: "FAQ",
+          url: "/sekolahku/#faq",
+        },
+      ],
     },
-
   ],
   footer: [
     {
