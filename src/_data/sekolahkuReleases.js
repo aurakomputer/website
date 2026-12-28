@@ -20,7 +20,12 @@ async function fetchFromGitHub(endpoint) {
       throw new Error(`GitHub API error: ${response.status}`);
     }
 
-    return await response.json();
+    const data = await response.json();
+    console.log({
+      endpoint,
+      data,
+    });
+    return data;
   } catch (error) {
     console.warn(`⚠️ Failed to fetch ${endpoint}:`, error.message);
     return null;
